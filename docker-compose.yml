@@ -1,0 +1,27 @@
+services:
+  asr-server:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./app:/app
+    #   - ~/.aws:/root/.aws:ro
+    # environment:
+    #   - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-ap-southeast-1}
+    #   - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+    #   - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}      
+    stdin_open: true
+    tty: true
+    # command: /bin/bash
+    command: uv run --directory /app main.py
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    runtime: nvidia  # For backward compatibility if needed
+    restart: unless-stopped    

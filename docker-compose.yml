@@ -15,7 +15,7 @@ services:
     stdin_open: true
     tty: true
     # command: /bin/bash
-    command: uv run --directory /app main.py
+    command: sh -c "cd /app && uv sync && uv run main.py"
     deploy:
       resources:
         reservations:

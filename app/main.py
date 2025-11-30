@@ -4,6 +4,8 @@ from asr.models.asr_models import ASRRequest, ASRResponse
 from asr.audio_processing.load_model import load_model
 from asr.audio_processing.engine import TranscriptionEngine
 from uuid import uuid4
+import torch
+
 asr_model = load_model()
 app = FastAPI(title="Real-time Transcription API")
 
@@ -40,6 +42,11 @@ async def transcribe(
         text=transcription,
         processing_time=0.0,
     )
+
+@app.get("/has_cuda")
+async def has_cuda():
+    """Processor endpoint"""
+    return {"has_cuda": torch.cuda.is_available()}
 
 @app.get("/health")
 async def health_check():
